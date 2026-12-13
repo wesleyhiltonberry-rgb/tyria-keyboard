@@ -1,5 +1,7 @@
 # Building Tyria v2.5.2
 
+**Tyria was designed to work with an MMO mouse.** Your left hand handles ESDF movement and keypad actions. Your right thumb handles weapon skills 1 to 5. The keypad has no number row, so assign five mouse side buttons to the matching Guild Wars 2 shortcuts. Check that Dodge is also within reach.
+
 Use this guide with the [illustrated manual](Tyria-Manual.pdf). Pages 2–3 show the player view. Pages 15–20 are the bench reference. The keyboard is powered and connected over the Pico's USB port. The display and encoder boards mount separately. No custom PCB, wireless link, I/O expander or external supply is needed.
 
 ## 1. Gather parts

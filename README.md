@@ -1,5 +1,7 @@
 # Tyria | 48-key Guild Wars 2 keypad
 
+**Tyria was designed to work with an MMO mouse.** Your left hand handles ESDF movement and keypad actions. Your right thumb handles weapon skills 1 to 5. The keypad has no number row, so assign five mouse side buttons to the matching Guild Wars 2 shortcuts. Check that Dodge is also within reach.
+
 Build a one-handed ESDF controller with a Raspberry Pi Pico, Cherry MX Blue switches and a hand-wired 6 × 8 matrix. A 0.96-inch OLED shows the selected action. The dial controls PC audio, locks the keys and opens a menu for chat, emotes, mounts and websites.
 
 **Pathfinder v2.5.2** · Wired USB · CircuitPython 10.3.1 · Windows with a US keyboard layout
