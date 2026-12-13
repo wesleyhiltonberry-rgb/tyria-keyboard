@@ -2,6 +2,10 @@
 
 **Tyria was designed to work with an MMO mouse.** Your left hand handles ESDF movement and keypad actions. Your right thumb handles weapon skills 1 to 5. The keypad has no number row, so assign five mouse side buttons to the matching Guild Wars 2 shortcuts. Check that Dodge is also within reach.
 
+> **Designed and built by WesBmerry.5307**  
+> Thank you to **Ampersand.7153**, an experienced Guild Wars 2 player, for collaborating on the build and sharing her time and knowledge of the game.  
+> This is an unofficial fan project. ArenaNet and NCSOFT have not sponsored or endorsed this keypad.
+
 Build a one-handed ESDF controller with a Raspberry Pi Pico, Cherry MX Blue switches and a hand-wired 6 × 8 matrix. A 0.96-inch OLED shows the selected action. The dial controls PC audio, locks the keys and opens a menu for chat, emotes, mounts and websites.
 
 **Pathfinder v2.5.2** · Wired USB · CircuitPython 10.3.1 · Windows with a US keyboard layout
@@ -35,4 +39,4 @@ Turn for volume. Click to mute or unmute. Double-click to browse, turn to highli
 
 ## Scope and credits
 
-This is an unofficial fan project. Guild Wars 2 and its associated marks and game artwork belong to their respective owners. The Adafruit HID library is included with its MIT notice in the firmware archive. No project-wide licence is assigned. The firmware and case follow the project build. The alternative printable keycap body is newly generated and needs a physical test. Standard 1u MX caps are also suitable. No battery circuitry or receiver is required.
+Guild Wars 2 and its associated marks and game artwork belong to their respective owners. The Adafruit HID library is included with its MIT notice in the firmware archive. No project-wide licence is assigned. The firmware and case follow the project build. The alternative printable keycap body is newly generated and needs a physical test. Standard 1u MX caps are also suitable. No battery circuitry or receiver is required.
