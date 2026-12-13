@@ -14,25 +14,30 @@ Use this guide with the [illustrated manual](Tyria-Manual.pdf). Pages 2–3 show
 | 48 | 1u keycaps | MX cross sockets, up to 18.2 mm across. Use uniform caps or the optional print files |
 | 1 | 0.96-inch OLED | SSD1306, 128 × 64, four-pin I2C, 3.3 V compatible. Check the actual pin order and mounting holes |
 | 1 | KY-040 | 3.3 V compatible rotary encoder module with push switch, shaft nut, washer and matching knob |
-| 1 | USB data cable | Micro-B plug at Pico. Check the plug moulding and cable notch |
-| 1 set | Prints | Switch shell, one bottom, OLED bezel, encoder plate |
-| 7 | Self-tapping screws for plastic | M2.5 × 8 mm for flat lid or M2.5 × 20 mm for deeper base |
-| 4 each | OLED fasteners | Short M1.6 for PCB to bezel and M2 × 6 mm for bezel to shell |
+| 1 | USB data cable | Match the Pico and test the rear opening |
+| 1 set | Prints | R4 deck, tray, OLED tower, bezel and dial plate |
+| 7 | Self-tapping screws | M2.5 x 8 mm for deck to tray |
+| 4 + 4 + 2 | OLED fasteners | Short M1.6 for PCB, M2 x 6 mm for tower and M2 x 5 mm for bezel |
 | 2 | Encoder plate fasteners | M2 × 5 mm |
 | As needed | Assembly supplies | Fine insulated hookup wire in several colours, solder, flux, heat-shrink, cable ties, nonconductive Pico supports, optional rubber feet and filament |
 
 Screw lengths are starting points. Measure pilot depth, module thickness and clearance first. Have a small screwdriver, soldering station with stand, ventilation, eye protection, flush cutters, tweezers, wire strippers, caliper and multimeter with diode mode. Disconnect the USB lead before soldering or adjusting wiring.
 
-## 2. Print the mechanical parts
+## 2. Print the Asuran Construct R4 case
 
-Unzip **Case-and-CAD.zip**. Use files in case/ for the standard build. Use millimetres at 100% scale. Start with a 0.4 mm nozzle, 0.20 mm layers and your normal calibrated rigid filament profile.
+**Asuran Construct R4** is the enclosure in the build photos. If you downloaded the early flat case, replace the entire case set. The R4 deck, tray and raised display mount go together. Firmware remains at v2.5.2.
 
-1. Print GW2-V2-switch-fit-test.stl. Test each hole with a spare switch. Main openings are 13.85 mm and the two thumb openings are 14.02 mm. The retaining lip is 1.50 mm. Check first-layer expansion if clips will not seat. Avoid rescaling the entire plate.
-2. Print GW2-V2-shell.stl visible side on the bed and cavity up. Check the 11 mm cable bridge. The footprint is about 185.51 × 172.92 mm before brims. Print GW2-V2-base.stl outside face down, locating lip up. Keep the lip free of support.
-3. Print GW2-V2-OLED-mount.stl face down with build-plate support under the flange. The 20° bezel expects a roughly 27.4 × 27.8 mm PCB with 23.7 mm square mounting centres and a 23.2 × 13 mm window. Confirm the active area lines up and the header clears the wall.
-4. Print GW2-V2-KY040-mount.stl face down. Test the 7.3 mm bore with the shaft bushing. Fit the module from below and tighten the washer and nut from outside. Check the knob can click freely.
-5. Optional files in optional/ include a 12 mm deeper bottom and colour alternatives. Print just one version of each part. The deep bottom has unused battery provisions. Leave these empty for USB. Its port coupon is only needed to check the alternative openings. Import a colour 3MF as one multipart model, preserve relative positions and assign the body and accents in the slicer.
-6. The standard bottom offers 16.25 mm below the switch deck before wiring. Dry-fit the Pico with cable plugged in, leaving BOOTSEL accessible. The rear notch is 11 × 6.5 mm. Route the cable jacket through it before fitting the lid. Secure the board on insulated pads and restrain the cable independently of the connector.
+Unzip **Case-and-CAD.zip**. Use the three saved Creality K2 projects in **plates/**. Print all three once at 100% scale in millimetres. The projects use a 0.4 mm nozzle and 0.20 mm layers. Choose your own printer, verify materials and supports, then slice locally. No G-code is supplied.
+
+1. Start with the switch, Pico port and optional wordmark coupons in **tests/**. Verify switch latching, the actual board and cable, and the lettering in the slicer preview. Try 0.16 mm layers and Arachne walls for fine lettering.
+2. **01-R4-Deck.3mf** goes underside down, relief up. Match the four parts to black, grey, green and red. The fourth part retains its original White-Wordmark name but prints red in the photographed build.
+3. **02-R4-Tray.3mf** goes flat floor down. Allow at least 205 x 201 mm plus clearance for the brim and prime tower. Check the rear USB bridge and keep the screw pilots clear.
+4. **03-R4-OLED-Tower-Bezel-KY040.3mf** includes three objects. Print the tower foot down, the bezel display face down and the dial plate face down. Check the sloped shoulder for supports. Keep the wire channel and pilots clear.
+5. **STL alternative.** In **stl/** select all files with one matching prefix at a time and import as one multipart object. Keep their shared origin. The deck has four parts, the tray two, the tower two, the bezel three and the KY040 plate one. Never auto-arrange individual colour pieces. For the painted dial pattern and exact colours use the saved third plate.
+6. **USB fit.** The tray accepts a 51 x 21 mm Pico-format board with 11.4 x 47 mm mounting centres and a centred rear opening of 14.4 x 7.4 mm. Test the plug and BOOTSEL access. The original Pico uses Micro-USB. For an external USB-C connection on that board, allow room for a panel adapter and internal data lead.
+7. **Assembly.** Route the OLED wires through the 45-degree tower. Secure its foot from below the deck with four M2 x 6 mm screws. Use four short M1.6 screws for the display PCB and two M2 x 5 mm screws for the bezel from the front. Fit the encoder with its nut and two M2 x 5 mm plate screws. After testing, close the tray with seven M2.5 x 8 mm screws. Check pilot depths before tightening.
+
+The saved plates are the reference for the final print. The editable design in **cad/** predates slicer adjustments to the tower and colour painting. Keep Wordmark.wkt alongside construct_case.py and gw2_v2.py. Run python construct_case.py in a separate working folder with NumPy, Shapely, manifold3d and trimesh installed.
 
 ### Keycaps
 
@@ -40,11 +45,11 @@ Use standard uniform 1u MX caps or extract **Keycaps-48.zip**. These are newly g
 
 Import Tyria-48.3mf as one multipart object. The two materials share the same origin. Assign dark filament to bodies and a contrasting light colour to inlays. Keep the faces down, sockets up. At 0.20 mm first and subsequent layer height, the inlays are three layers deep. Preview the first layer and check the purge area. Label each cap before removing it. In the slicer, count 1–8 from low X to high X in the highest Y row, then 9–16 in the row below and so on. Use the numbered map on page 2 to install them. The engraving ZIP is sorted by top-view key number.
 
-For regeneration, install Python 3 with numpy, shapely 2, trimesh, manifold3d and matplotlib. Run gw2_v2.py for the standard case, power_base.py for the deeper bottom, then case_colours.py for accents. For caps, run generate.py next to legends.zip. Work in a copy as the generators write their output alongside the source.
+For caps, run generate.py next to legends.zip. Work in a copy as the generators write their output alongside the source.
 
 ## 3. Label the matrix before soldering
 
-Insert each switch from the top until its clips seat. Orient contacts consistently where possible, including the two angled thumb switches. Number each position on removable tape using page 2. Flip the shell left to right without moving the top edge toward you. The OLED now sits at upper right. Confirm the two angled keys are on the left.
+Insert each switch from the top until its clips seat. Orient contacts consistently where possible, including the two angled thumb switches. Number each position on removable tape using page 2. Flip the deck left to right without moving the top edge toward you. The OLED now sits at upper right. Confirm the two angled keys are on the left.
 
 ![Underside, showing the numbered switches and their electrical row and column](Underside.png)
 
@@ -89,7 +94,7 @@ Pico physical pin numbers with the component side facing you and USB at the top:
 
 The original keypad uses GP22 (pin 29) driven high specifically for low-current encoder pull-ups. For this rebuild use the 3.3 V rail for + and leave GP22 unconnected. Do not connect GP22 to the supply rail. The firmware still drives it high. Use modules with 3.3 V logic and pull-ups. Never apply 5 V to GPIO. Follow the labels rather than a photograph because module pin order varies.
 
-Fasten the OLED PCB to the posts without loading the glass. Fit its short bezel edge towards the player and screw from underneath. Attach the encoder plate from above. Leave enough wire for service and secure it away from the shaft. Check for loose strands, shorts between the supply and ground, solder bridges and reversed power leads before plugging in.
+Mount the display and encoder as in section 2. Check wire slack and insulate the Pico before closing the tray.
 
 ## 5. Install and check
 
@@ -99,7 +104,7 @@ Fasten the OLED PCB to the posts without loading the glass. Fit its short bezel 
 4. The test reports 0x3c or 0x3d for the OLED. Press each physical switch once. Confirm one DOWN and UP for the expected key, the correct GP pair, 48 distinct keys and an empty held list after release. Turn the dial both ways and check the count changes. Push and release it. The test does not change system audio.
 5. Copy the **contents** of the extracted CIRCUITPY folder to the board root, keeping the lib folder intact. Copy code.py last to replace the test. Confirm CIRCUITPY/code.py and CIRCUITPY/lib/adafruit_hid/keyboard.mpy exist. Avoid nesting two CIRCUITPY folders. Wait for writes to complete and eject before disconnecting.
 6. Reconnect without BOOTSEL. Expect the startup animation and idle crystal. Test E, S, D and F in a blank text editor. Verify volume, mute and double-click navigation. Hold the dial to lock. After ten seconds the crystal returns, but pressing a switch should only show the lock. Hold again to unlock. Test the menu timeout of 30 seconds.
-7. Disconnect power, route the wires, close the base without pinching insulation and tighten screws gradually. Confirm all caps move independently. Reconnect. Configure GW2 from pages 4–8 and 13. The firmware uses Windows Run for websites and assumes US keyboard layout with Caps Lock off.
+7. Disconnect power, route the wires, close the tray without pinching insulation and tighten screws gradually. Confirm all caps move independently. Reconnect. Configure GW2 from pages 4–8 and 13. The firmware uses Windows Run for websites and assumes US keyboard layout with Caps Lock off.
 
 ## 6. Troubleshooting
 

@@ -12,6 +12,8 @@ Build a one-handed ESDF controller with a Raspberry Pi Pico, Cherry MX Blue swit
 
 [Illustrated manual (PDF)](Tyria-Manual.pdf) · [Build instructions](BUILD.md) · [Switch wiring table](wiring.csv)
 
+**Asuran Construct R4** is the enclosure in the build photos. If you downloaded the early flat case, replace the entire case set. The R4 deck, tray and raised display mount go together. Firmware remains at v2.5.2.
+
 ![Top view of the 48-key keypad with colour-coded symbols](Keymap.png)
 
 ## Get the files
@@ -20,7 +22,7 @@ Choose **Code → Download ZIP** and extract it. Then unzip just the packages yo
 
 | Download | Contents |
 |---|---|
-| [Case and CAD](Case-and-CAD.zip) | Shell, removable base, switch coupon, OLED and KY-040 mounts, optional deep base, colour 3MFs and editable Python CAD |
+| [Case and CAD](Case-and-CAD.zip) | Asuran Construct R4 deck, tray and display tower set. Three K2 plates, multipart STLs, fit tests and editable CAD |
 | [Optional keycaps](Keycaps-48.zip) | Test cap, two-colour 48-cap plate, 48 SVG legends and parametric generator |
 | [Firmware](Firmware-v2.5.2.zip) | Complete CIRCUITPY folder with editable Python, HID library, screen assets and menu data |
 | [Bench test](matrix-test.py) | USB serial test for switches, dial and I2C detection. Use before fitting the lid |
@@ -29,7 +31,7 @@ Choose **Code → Download ZIP** and extract it. Then unzip just the packages yo
 ## Build order
 
 1. Check [parts and assembly](BUILD.md) or print pages 15–20 of the manual. Print the switch coupon and one test keycap before committing to a full plate.
-2. Label switches from above. Flip the shell left to right and use the [underside diagram](Underside.png). The diode stripes face the rows. The top-view numbers differ from the raw scan indices.
+2. Label switches from above. Flip the deck left to right and use the [underside diagram](Underside.png). The diode stripes face the rows. The top-view numbers differ from the raw scan indices.
 3. Test all 48 positions before installing Pathfinder. Copy the contents of the extracted CIRCUITPY folder to the drive, with code.py last.
 4. In GW2, back up your bindings, then configure the controls on pages 4–8 and 13. Plugging in the keypad does not change the game's settings.
 
@@ -39,4 +41,4 @@ Turn for volume. Click to mute or unmute. Double-click to browse, turn to highli
 
 ## Scope and credits
 
-Guild Wars 2 and its associated marks and game artwork belong to their respective owners. The Adafruit HID library is included with its MIT notice in the firmware archive. No project-wide licence is assigned. The firmware and case follow the project build. The alternative printable keycap body is newly generated and needs a physical test. Standard 1u MX caps are also suitable. No battery circuitry or receiver is required.
+Guild Wars 2 and its associated marks and game artwork belong to their respective owners. The Adafruit HID library is included with its MIT notice in the firmware archive. No project-wide licence is assigned. The original R4 printable parts are CC BY-NC-SA. The licence excludes third-party marks and artwork. The alternative printable keycap body is newly generated and needs a physical test. Standard 1u MX caps are also suitable. No battery circuitry or receiver is required.
